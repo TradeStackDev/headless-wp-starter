@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+      'Noto Sans', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+}
+
+@layer components {
+  /* Fallback styling for rendered WordPress HTML when blocks are unavailable. */
+  .wp-content {
+    @apply max-w-prose text-base leading-7 text-slate-700;
+  }
+
+  .wp-content > * + * {
+    @apply mt-4;
+  }
+
+  .wp-content h1 {
+    @apply mt-10 text-4xl font-bold tracking-tight text-slate-900;
+  }
+
+  .wp-content h2 {
+    @apply mt-10 text-3xl font-bold tracking-tight text-slate-900;
+  }
+
+  .wp-content h3 {
+    @apply mt-8 text-2xl font-semibold text-slate-900;
+  }
+
+  .wp-content h4 {
+    @apply mt-6 text-xl font-semibold text-slate-900;
+  }
+
+  .wp-content a {
+    @apply font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800;
+  }
+
+  .wp-content ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+
+  .wp-content ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+
+  .wp-content blockquote {
+    @apply border-l-4 border-brand-500 bg-brand-50 px-5 py-4 italic;
+  }
+
+  .wp-content pre {
+    @apply overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm text-slate-100;
+  }
+
+  .wp-content :not(pre) > code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 text-sm text-slate-800;
+  }
+
+  .wp-content img {
+    @apply h-auto max-w-full rounded-xl;
+  }
+
+  .wp-content figure {
+    @apply my-6;
+  }
+
+  .wp-content figcaption {
+    @apply mt-2 text-center text-sm text-slate-500;
+  }
+
+  .wp-content table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .wp-content th,
+  .wp-content td {
+    @apply border-b border-slate-200 px-3 py-2;
+  }
+
+  .wp-content hr {
+    @apply my-10 border-slate-200;
+  }
+
+  .wp-content .alignwide,
+  .wp-content .alignfull {
+    @apply max-w-none;
+  }
+}

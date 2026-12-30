@@ -215,6 +215,8 @@ export async function GET(request: Request) {
 ```
 
 In WordPress, your preview button will open the live Next.js frontend in draft/preview mode.
+The included [`wp-plugin/headless-preview-link.php`](wp-plugin/headless-preview-link.php) drop-in
+rewrites the WordPress preview link automatically and can also POST to `/api/revalidate` on save.
 
 ---
 
